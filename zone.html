@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zone d'Intervention Frelons Asiatiques — Île-de-France (75, 77, 78, 91, 92, 93, 94, 95)</title>
+  <meta name="description" content="Destruction de nids de frelons asiatiques sur tous les 8 départements d'Île-de-France. Basé à Levallois-Perret (92), intervention rapide Paris, Versailles, Vincennes, Saint-Denis…">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .zone-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .zone-map-wrap {
+      position: sticky;
+      top: 88px;
+    }
+    .map-legend {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .map-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .legend-swatch {
+      width: 16px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .legend-swatch.home { background: rgba(232,116,26,0.3); border: 1.5px solid var(--orange); }
+    .legend-swatch.covered { background: var(--bg-2); border: 1.5px solid var(--border); }
+
+    .response-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .response-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .response-card .rtime {
+      font-family: var(--font-h);
+      font-size: 1.8rem;
+      color: var(--orange);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .response-card .rlabel {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .zone-intro { grid-template-columns: 1fr; }
+      .zone-map-wrap { position: static; }
+      .response-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .response-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body class="hex-bg page-top">
+
+  <!-- ── Navigation ── -->
+  <nav class="site-nav" role="navigation" aria-label="Navigation principale">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Frelons IDF — Accueil">
+        <span class="logo-icon" aria-hidden="true">🐝</span>
+        <span>FRELONS<span class="logo-accent">&nbsp;IDF</span></span>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="index.html" role="menuitem">Accueil</a>
+        <a href="tarifs.html" role="menuitem">Tarifs</a>
+        <a href="zone.html" role="menuitem">Zone d'intervention</a>
+        <a href="faq.html" role="menuitem">FAQ</a>
+        <a href="contact.html" class="nav-cta btn" role="menuitem">Contact</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-nav" class="nav-mobile" role="dialog" aria-label="Menu mobile">
+    <a href="index.html">Accueil</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="zone.html" class="active">Zone d'intervention</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html" class="nav-mobile-cta">Contact</a>
+  </div>
+
+  <!-- ── Page Hero ── -->
+  <header class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <span class="label">Couverture géographique</span>
+      <h1 id="page-title" class="display-lg page-hero-title mt-1">
+        Zone d'<span>intervention</span><br>Île-de-France
+      </h1>
+      <p class="subhead mt-2" style="max-width:560px">
+        Basé à Levallois-Perret, au cœur des Hauts-de-Seine, j'interviens sur l'ensemble des 8 départements de la région Île-de-France — du Val-d'Oise à l'Essonne, de Seine-et-Marne aux Yvelines.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="map-title">
+      <div class="container">
+        <div class="zone-intro">
+
+          <!-- Left: Department list + info -->
+          <div>
+            <div class="accent-bar" aria-hidden="true"></div>
+            <h2 id="map-title" class="display-sm" style="margin-bottom:1.25rem">
+              8 départements,<br><span style="color:var(--orange)">une seule équipe</span>
+            </h2>
+            <p style="color:var(--text-muted);line-height:1.75;margin-bottom:2rem">
+              Depuis Levallois-Perret, situé à moins de 15 minutes du périphérique parisien, j'accède à l'intégralité de l'Île-de-France en un minimum de temps. La plupart des secteurs sont atteignables en moins d'une heure.
+            </p>
+
+            <!-- Dept cards -->
+            <div class="dept-grid" role="list">
+
+              <div class="dept-card home-base reveal" role="listitem" aria-label="Hauts-de-Seine, département de base">
+                <div class="dept-num" aria-hidden="true">92</div>
+                <div class="dept-info">
+                  <div class="dept-name">Hauts-de-Seine</div>
+                  <span class="home-badge">📍 Base</span>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-1" role="listitem">
+                <div class="dept-num" aria-hidden="true">75</div>
+                <div class="dept-info">
+                  <div class="dept-name">Paris</div>
+                  <div class="dept-note">Toutes arrondissements</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-2" role="listitem">
+                <div class="dept-num" aria-hidden="true">93</div>
+                <div class="dept-info">
+                  <div class="dept-name">Seine-Saint-Denis</div>
+                  <div class="dept-note">Saint-Denis, Montreuil…</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-3" role="listitem">
+                <div class="dept-num" aria-hidden="true">94</div>
+                <div class="dept-info">
+                  <div class="dept-name">Val-de-Marne</div>
+                  <div class="dept-note">Vincennes, Créteil…</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-1" role="listitem">
+                <div class="dept-num" aria-hidden="true">95</div>
+                <div class="dept-info">
+                  <div class="dept-name">Val-d'Oise</div>
+                  <div class="dept-note">Cergy, Pontoise…</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-2" role="listitem">
+                <div class="dept-num" aria-hidden="true">78</div>
+                <div class="dept-info">
+                  <div class="dept-name">Yvelines</div>
+                  <div class="dept-note">Versailles, Saint-Germain…</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-3" role="listitem">
+                <div class="dept-num" aria-hidden="true">91</div>
+                <div class="dept-info">
+                  <div class="dept-name">Essonne</div>
+                  <div class="dept-note">Évry, Corbeil, Palaiseau…</div>
+                </div>
+              </div>
+
+              <div class="dept-card reveal reveal-delay-4" role="listitem">
+                <div class="dept-num" aria-hidden="true">77</div>
+                <div class="dept-info">
+                  <div class="dept-name">Seine-et-Marne</div>
+                  <div class="dept-note">Melun, Meaux, Fontainebleau…</div>
+                </div>
+              </div>
+
+            </div><!-- / dept-grid -->
+
+            <!-- Response times -->
+            <div class="response-grid">
+              <div class="response-card reveal">
+                <span class="rtime">&lt; 30'</span>
+                <span class="rlabel">Temps de trajet moyen depuis Levallois vers Paris &amp; petite couronne</span>
+              </div>
+              <div class="response-card reveal reveal-delay-1">
+                <span class="rtime">&lt; 1h</span>
+                <span class="rlabel">Accès à la grande couronne (Versailles, Évry, Meaux…)</span>
+              </div>
+              <div class="response-card reveal reveal-delay-2">
+                <span class="rtime">24–48h</span>
+                <span class="rlabel">Délai d'intervention garanti sur toute l'Île-de-France</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: SVG Map -->
+          <div class="zone-map-wrap reveal reveal-delay-1">
+            <div class="map-container" role="img" aria-label="Carte schématique des 8 départements d'Île-de-France couverts par l'intervention">
+              <h3 class="display-sm" style="margin-bottom:1.5rem;text-align:center">
+                Île-de-France — <span style="color:var(--orange)">Zone couverte</span>
+              </h3>
+
+              <!-- Schematic SVG map of Île-de-France departments -->
+              <svg class="map-svg" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <filter id="dept-glow">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                <!-- 95 Val-d'Oise — North strip -->
+                <path class="dept-path" data-dept="95" data-name="Val-d'Oise"
+                  d="M20,20 L440,20 L440,150 L295,150 L295,168 L192,168 L192,150 L20,150 Z"/>
+                <text class="dept-label-num" x="220" y="83">95</text>
+                <text class="dept-label" x="220" y="100">Val-d'Oise</text>
+
+                <!-- 78 Yvelines — West large -->
+                <path class="dept-path" data-dept="78" data-name="Yvelines"
+                  d="M20,150 L192,150 L192,375 L20,375 Z"/>
+                <text class="dept-label-num" x="106" y="250">78</text>
+                <text class="dept-label" x="106" y="267">Yvelines</text>
+
+                <!-- 93 Seine-Saint-Denis — NE of Paris -->
+                <path class="dept-path" data-dept="93" data-name="Seine-Saint-Denis"
+                  d="M295,150 L440,150 L440,222 L295,222 Z"/>
+                <text class="dept-label-num" x="368" y="180">93</text>
+                <text class="dept-label" x="368" y="197" font-size="9">Seine-St-Denis</text>
+
+                <!-- 92 Hauts-de-Seine — HOME BASE, W of Paris -->
+                <path class="dept-path home" data-dept="92" data-name="Hauts-de-Seine (base)"
+                  d="M192,168 L248,168 L248,262 L192,262 Z"/>
+                <text class="dept-label-num home" x="220" y="210">92</text>
+                <text class="dept-label home" x="220" y="228" font-size="8">Levallois</text>
+
+                <!-- 75 Paris — Center tiny -->
+                <path class="dept-path" data-dept="75" data-name="Paris"
+                  d="M248,168 L295,168 L295,222 L248,222 Z"/>
+                <text class="dept-label-num" x="272" y="192">75</text>
+                <text class="dept-label" x="272" y="208" font-size="9">Paris</text>
+
+                <!-- 94 Val-de-Marne — SE of Paris -->
+                <path class="dept-path" data-dept="94" data-name="Val-de-Marne"
+                  d="M248,222 L440,222 L440,298 L248,298 Z"/>
+                <text class="dept-label-num" x="344" y="254">94</text>
+                <text class="dept-label" x="344" y="271">Val-de-Marne</text>
+
+                <!-- 77 Seine-et-Marne — East large -->
+                <path class="dept-path" data-dept="77" data-name="Seine-et-Marne"
+                  d="M440,20 L560,20 L560,458 L248,458 L248,298 L440,298 L440,222 L440,150 Z"/>
+                <text class="dept-label-num" x="488" y="240">77</text>
+                <text class="dept-label" x="488" y="257">Seine-et-Marne</text>
+
+                <!-- 91 Essonne — South center -->
+                <path class="dept-path" data-dept="91" data-name="Essonne"
+                  d="M192,262 L248,262 L248,458 L20,458 L20,375 L192,375 Z"/>
+                <text class="dept-label-num" x="134" y="400">91</text>
+                <text class="dept-label" x="134" y="417">Essonne</text>
+
+                <!-- Home pin marker at Levallois (92) -->
+                <circle cx="220" cy="215" r="5" fill="var(--yellow)" opacity="0.9"/>
+                <circle cx="220" cy="215" r="10" fill="none" stroke="var(--yellow)" stroke-width="1.5" opacity="0.5"/>
+              </svg>
+
+              <!-- Legend -->
+              <div class="map-legend" role="list">
+                <div class="map-legend-item" role="listitem">
+                  <span class="legend-swatch home" aria-hidden="true"></span>
+                  Base — Levallois-Perret (92)
+                </div>
+                <div class="map-legend-item" role="listitem">
+                  <span class="legend-swatch covered" aria-hidden="true"></span>
+                  Département couvert
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Notable cities ── -->
+    <section class="section" style="padding-top:0" aria-labelledby="cities-title">
+      <div class="container">
+        <div class="section-header center">
+          <div class="accent-bar" aria-hidden="true"></div>
+          <h2 id="cities-title" class="display-sm">
+            Quelques villes où j'interviens <span style="color:var(--orange)">régulièrement</span>
+          </h2>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="usp-card" style="padding:1.5rem">
+            <h3 style="font-family:var(--font-b);font-size:0.85rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem">Petite couronne</h3>
+            <ul style="display:flex;flex-direction:column;gap:0.3rem">
+              <li style="font-size:0.9rem;color:var(--text-muted)">Neuilly-sur-Seine · Boulogne · Issy</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Saint-Denis · Bobigny · Montreuil</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Vincennes · Ivry · Villejuif</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Nanterre · Puteaux · Rueil</li>
+            </ul>
+          </div>
+          <div class="usp-card" style="padding:1.5rem">
+            <h3 style="font-family:var(--font-b);font-size:0.85rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem">Grande couronne ouest &amp; nord</h3>
+            <ul style="display:flex;flex-direction:column;gap:0.3rem">
+              <li style="font-size:0.9rem;color:var(--text-muted)">Versailles · Saint-Germain-en-Laye</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Pontoise · Cergy · Argenteuil</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Conflans · Poissy · Rambouillet</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Mantes-la-Jolie · Chatou</li>
+            </ul>
+          </div>
+          <div class="usp-card" style="padding:1.5rem">
+            <h3 style="font-family:var(--font-b);font-size:0.85rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem">Grande couronne est &amp; sud</h3>
+            <ul style="display:flex;flex-direction:column;gap:0.3rem">
+              <li style="font-size:0.9rem;color:var(--text-muted)">Melun · Meaux · Fontainebleau</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Évry · Corbeil · Massy · Palaiseau</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Étampes · Gif-sur-Yvette</li>
+              <li style="font-size:0.9rem;color:var(--text-muted)">Provins · Coulommiers</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal" style="margin-top:3rem">
+          <h2 class="display-sm">Votre commune <span style="color:var(--orange)">est-elle couverte</span>&nbsp;?</h2>
+          <p style="color:var(--text-muted);margin:0.75rem auto 2rem">Vous ne voyez pas votre ville dans la liste ? Appelez-moi — si vous êtes en Île-de-France, j'interviens chez vous.</p>
+          <div class="cta-actions">
+            <a href="tel:0612345678" class="btn-phone-pulse" aria-label="Appeler le 06 12 34 56 78">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              06 12 34 56 78
+            </a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Formulaire de contact</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><span class="logo-icon" aria-hidden="true">🐝</span><span>FRELONS<span class="logo-accent">&nbsp;IDF</span></span></a>
+          <p>Destruction professionnelle de nids de frelons asiatiques en Île-de-France. Agréé préfecture, équipé, assuré.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="zone.html">Zone d'intervention</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact direct</h4>
+          <div class="footer-contact-item">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:0612345678">06 12 34 56 78</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 9 6 9-6"/></svg>
+            <a href="mailto:contact@frelon-idf.fr">contact@frelon-idf.fr</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Frelons IDF — Tous droits réservés.</p>
+        <div class="footer-agrement">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Agréé préfecture Île-de-France
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
